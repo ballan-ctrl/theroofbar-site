@@ -126,6 +126,12 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{padding-top:36px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;color:var(--mute);font-size:14px}
 footer a{color:var(--mute)}
 
+.lang{display:flex;gap:4px;background:#141714;border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang button{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--mute);font:700 13px Inter,sans-serif;padding:7px 10px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button svg{border-radius:3px;display:block}
+.lang button[aria-pressed="true"]{background:#232823;color:var(--ink)}
+.lang button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (max-width:420px){.lang button span{display:none}}
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:10;width:60px;height:60px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.beams line{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
 </style>
@@ -144,6 +150,10 @@ footer a{color:var(--mute)}
     <a href="#dj">DJ residente</a>
     <a href="#noches">Noches</a>
     <a href="#ubicacion">Ubicación</a>
+<div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-label="Español" title="Español"><svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="10" height="20" fill="#006847"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE1126"/><circle cx="15" cy="10" r="3" fill="#8C5A2B"/><path d="M12.6 11.6 Q15 14 17.4 11.6" stroke="#2E7D32" stroke-width="1" fill="none"/></svg><span>ES</span></button>
+      <button type="button" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#B22234"><rect width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="13" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.5" cy="2.2" r=".7"/><circle cx="6.5" cy="2.2" r=".7"/><circle cx="10.5" cy="2.2" r=".7"/><circle cx="4.5" cy="5.4" r=".7"/><circle cx="8.5" cy="5.4" r=".7"/><circle cx="2.5" cy="8.6" r=".7"/><circle cx="6.5" cy="8.6" r=".7"/><circle cx="10.5" cy="8.6" r=".7"/></g></svg><span>EN</span></button>
+    </div>
     <a class="btn btn-green" href="https://wa.me/529841877581?text=Hola%20The%20Roof%2C%20quiero%20reservar%20una%20mesa">Reservar mesa</a>
   </nav>
 </header>
@@ -295,6 +305,146 @@ footer a{color:var(--mute)}
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
   }
+</script>
+<script>
+(function () {
+  var EN = {
+    "Gran apertura · Sáb 26 dic con Quiwo ★ Año Nuevo · Jue 31 dic ★": "Grand opening · Sat Dec 26 with Quiwo \u00a0★\u00a0 New Year's Eve · Thu Dec 31 \u00a0★\u00a0",
+    "Reserva tu mesa VIP": "Book your VIP table",
+    "26 & 31 dic": "Dec 26 & 31",
+    "DJ residente": "Resident DJ",
+    "Noches": "Nights",
+    "Ubicación": "Location",
+    "Reservar mesa": "Book a table",
+    "JUEVES A LUNES · 20:00 – 03:00": "THURSDAY TO MONDAY · 8 PM – 3 AM",
+    "No": "We",
+    "cambiamos.": "don't change.",
+    "Solo": "We",
+    "evolucionamos.": "evolve.",
+    "Drinks, fun y friends en plena Quinta Avenida. Buena música, buena gente y la noche más larga de Playa del Carmen.": "Drinks, fun and friends right on Fifth Avenue. Great music, great people and the longest night in Playa del Carmen.",
+    "Reservar por WhatsApp": "Book on WhatsApp",
+    "Fiestas de lanzamiento": "Launch parties",
+    "Dos noches.": "Two nights.",
+    "Un nuevo Roof.": "A new Roof.",
+    "Abrimos el nuevo Roof y cerramos el año con nuestro DJ residente, Quiwo. Mesas limitadas.": "We open the new Roof and close out the year with our resident DJ, Quiwo. Limited tables.",
+    "THE ROOF PRESENTA": "THE ROOF PRESENTS",
+    "DESDE LAS 20:00": "FROM 8 PM",
+    "Gran": "Grand",
+    "apertura": "opening",
+    "SÁB 26 DIC": "SAT DEC 26",
+    "CON": "WITH",
+    "Reservar VIP": "Book VIP",
+    "Año": "New",
+    "nuevo": "Year's Eve",
+    "JUE 31 DIC": "THU DEC 31",
+    "· CUENTA REGRESIVA": "· COUNTDOWN",
+    "VIP PRIVADO · PLANTA ALTA": "PRIVATE VIP · UPPER LEVEL",
+    "Arriba de todo.": "Above it all.",
+    "Solo 3 mesas.": "Only 3 tables.",
+    "Una zona privada en el nivel superior, con vista a toda la fiesta y tu propio espacio para tu grupo.": "A private area on the upper level, overlooking the whole party, with a space of your own for your group.",
+    "Planta alta": "Upper level",
+    "Reservar VIP por WhatsApp": "Book VIP on WhatsApp",
+    "Para el 26 y el 31 se llenan primero.": "They go first for the 26th and 31st.",
+    "DJ RESIDENTE": "RESIDENT DJ",
+    "El sonido de The Roof. Nuestro DJ residente toma la cabina en la gran apertura del 26 de diciembre y en la cuenta regresiva de Año Nuevo.": "The sound of The Roof. Our resident DJ takes the booth for the grand opening on December 26 and the New Year's Eve countdown.",
+    "Escúchalo": "Listen",
+    "Cada semana": "Every week",
+    "en": "at",
+    "Cada noche tiene su plan. Reserva tu mesa antes de que se llene.": "Every night has its plan. Book your table before it fills up.",
+    "Quiwo en cabina": "Quiwo on the decks",
+    "Nuestro DJ residente al mando de la noche, de principio a fin.": "Our resident DJ runs the night from start to finish.",
+    "Reservar →": "Book →",
+    "EN VIVO · PRÓXIMAMENTE": "LIVE · COMING SOON",
+    "Cumbia en vivo, globos y la pista llena hasta las 3.": "Live cumbia, balloons and a packed dance floor until 3.",
+    "CADA LUNES": "EVERY MONDAY",
+    "Arranca la semana con fernet, amigos y la mejor previa de la Quinta.": "Kick off the week with fernet, friends and the best pre-party on Fifth Avenue.",
+    "Invitados especiales": "Special guests",
+    "PRÓXIMAMENTE": "COMING SOON",
+    "DJs y artistas invitados. Síguenos en Instagram para enterarte primero.": "Guest DJs and artists. Follow us on Instagram to hear first.",
+    "Llegas con tus amigos.": "Come with your friends.",
+    "Te vas con más.": "Leave with more.",
+    "La barra": "The bar",
+    "Tragos, cubetas y botellas para la mesa.": "Cocktails, beer buckets and bottles for the table.",
+    "La música": "The music",
+    "DJ residente, artistas invitados y bandas en vivo. De todo, para todos.": "Resident DJ, guest artists and live bands. Something for everyone.",
+    "Tu mesa": "Your table",
+    "Reserva por WhatsApp y llega directo a la fiesta, sin filas.": "Book on WhatsApp and walk straight into the party, no lines.",
+    "Así se vive": "This is",
+    "@theroofbarr en Instagram →": "@theroofbarr on Instagram →",
+    "Te": "See you",
+    "esperamos": "there",
+    "DÓNDE": "WHERE",
+    "5ta Avenida entre calles 4 y 6 Norte": "Fifth Avenue between 4th and 6th Street North",
+    "CUÁNDO": "WHEN",
+    "Jueves a lunes": "Thursday to Monday",
+    "20:00 – 03:00": "8 PM – 3 AM",
+    "Cómo llegar": "Get directions",
+    "Drinks, fun y friends.": "Drinks, fun and friends.",
+    "Consume con moderación · +18": "Drink responsibly · 18+",
+    /* attributes */
+    "Principal": "Main",
+    "Área VIP privada en planta alta de The Roof Bar": "Private upper-level VIP area at The Roof Bar",
+    "Quiwo, DJ residente de The Roof, en cabina": "Quiwo, The Roof's resident DJ, in the booth",
+    "Amigas en la pista de The Roof": "Friends on the dance floor at The Roof",
+    "DJs en la cabina de The Roof": "DJs in the booth at The Roof",
+    "Fiesta en The Roof frente a la pared neón": "Party at The Roof in front of the neon wall",
+    "Mapa: The Roof Bar, Playa del Carmen": "Map: The Roof Bar, Playa del Carmen",
+    /* WhatsApp messages */
+    "Hola The Roof, quiero reservar una mesa": "Hi The Roof, I'd like to book a table",
+    "Hola, quiero reservar mesa para la Gran Apertura del 26 de diciembre": "Hi, I'd like to book a table for the Grand Opening on December 26",
+    "Hola, quiero reservar una mesa VIP para el 26 de diciembre": "Hi, I'd like to book a VIP table for December 26",
+    "Hola, quiero reservar mesa para Año Nuevo (31 de diciembre)": "Hi, I'd like to book a table for New Year's Eve (December 31)",
+    "Hola, quiero reservar una mesa VIP para Año Nuevo (31 de diciembre)": "Hi, I'd like to book a VIP table for New Year's Eve (December 31)",
+    "Hola, quiero información y precios de las mesas VIP": "Hi, I'd like info and prices for the VIP tables"
+  };
+  var META = {
+    es: { title: document.title, desc: document.querySelector('meta[name=description]').content },
+    en: { title: "The Roof Bar · Playa del Carmen · Grand opening Dec 26",
+          desc: "The Roof Bar on Fifth Avenue in Playa del Carmen. Grand opening Saturday December 26 and New Year's Eve party with DJ Quiwo. Private upper-level VIP, only 3 tables." }
+  };
+  var norm = function (t) { return t.replace(/\s+/g, ' ').trim(); };
+  var textNodes = [], attrs = [], links = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var n;
+  while ((n = walker.nextNode())) {
+    if (n.parentNode.closest('script,style')) continue;
+    var key = norm(n.nodeValue);
+    if (EN.hasOwnProperty(key)) {
+      var m = n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/);
+      textNodes.push({ node: n, es: n.nodeValue, en: m[1] + EN[key] + m[2] });
+    }
+  }
+  document.querySelectorAll('[alt],[aria-label],[title]').forEach(function (el) {
+    ['alt', 'aria-label', 'title'].forEach(function (a) {
+      var v = el.getAttribute(a);
+      if (v && EN.hasOwnProperty(v) && !el.closest('.lang')) attrs.push({ el: el, a: a, es: v, en: EN[v] });
+    });
+  });
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (el) {
+    var u = new URL(el.href), t = u.searchParams.get('text');
+    if (t && EN[t]) { var e = new URL(el.href); e.searchParams.set('text', EN[t]); links.push({ el: el, es: el.href, en: e.toString() }); }
+  });
+  function setLang(lang) {
+    var en = lang === 'en';
+    textNodes.forEach(function (x) { x.node.nodeValue = en ? x.en : x.es; });
+    attrs.forEach(function (x) { x.el.setAttribute(x.a, en ? x.en : x.es); });
+    links.forEach(function (x) { x.el.href = en ? x.en : x.es; });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelector('meta[name=description]').content = META[lang].desc;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+    try { localStorage.setItem('roof-lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('roof-lang'); } catch (e) {}
+  var param = new URLSearchParams(location.search).get('lang');
+  var start = (param === 'en' || param === 'es') ? param
+            : saved || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  setLang(start);
+})();
 </script>
 </body>
 </html>
