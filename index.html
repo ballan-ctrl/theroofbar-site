@@ -81,13 +81,13 @@ nav .btn{padding:12px 20px;font-size:15px}
 .tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tables div{border:1px solid #3A3018;border-radius:16px;padding:18px;font-size:14px;color:#E8DCC0;line-height:1.5}
 .tables b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--gold)}
-.vip-art{flex:1 1 400px;min-height:440px;background:radial-gradient(circle at 50% 35%,#2B2412,#100D06 70%);display:flex;align-items:center;justify-content:center;padding:40px}
+.vip-photo{flex:1 1 440px;min-width:0;min-height:420px;object-fit:cover}
 @media (max-width:600px){.vip-text{padding:32px 24px}}
 
 .dj{background:#06070F;border-top:1px solid #1B1E35;border-bottom:1px solid #1B1E35}
 .dj .wrap{padding-top:100px;padding-bottom:100px;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .dj-art{flex:1 1 380px;min-width:0;aspect-ratio:4/5;border-radius:24px;overflow:hidden;position:relative;background:#0B0E22}
-.dj-art svg{position:absolute;inset:0;width:100%;height:100%}
+.dj-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .dj-text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px}
 .dj h2{font-size:clamp(96px,14vw,200px);line-height:.85;letter-spacing:.04em}
 .dj p{font-size:19px;line-height:1.55;color:#C9CCE0;margin:0;max-width:520px}
@@ -203,23 +203,13 @@ footer a{color:var(--mute)}
       <div class="tables"><div><b>VIP 1</b>Planta alta</div><div><b>VIP 2</b>Planta alta</div><div><b>VIP 3</b>Planta alta</div></div>
       <div class="row"><a class="btn btn-gold" href="https://wa.me/529841877581?text=Hola%2C%20quiero%20informaci%C3%B3n%20y%20precios%20de%20las%20mesas%20VIP">Reservar VIP por WhatsApp</a><span style="color:#C9BC9C;font-size:14px">Para el 26 y el 31 se llenan primero.</span></div>
     </div>
-    <div class="vip-art" aria-hidden="true">
-      <svg viewBox="0 0 320 300" width="100%" style="max-width:360px">
-        <rect x="20" y="20" width="280" height="200" rx="18" fill="none" stroke="#F5C451" stroke-width="2" stroke-dasharray="6 8" opacity=".6"/>
-        <g fill="#100D06" stroke="#F5C451" stroke-width="3"><circle cx="80" cy="110" r="34"/><circle cx="160" cy="110" r="34"/><circle cx="240" cy="110" r="34"/></g>
-        <g fill="#F5C451" font-family="Anton,Impact,sans-serif" font-size="22" text-anchor="middle"><text x="80" y="118">1</text><text x="160" y="118">2</text><text x="240" y="118">3</text></g>
-        <text x="160" y="190" fill="#C9BC9C" font-family="Inter,sans-serif" font-size="13" font-weight="700" letter-spacing="3" text-anchor="middle">PLANTA ALTA · PRIVADO</text>
-        <path d="M60 262 H260" stroke="#2EE66B" stroke-width="2"/><text x="160" y="290" fill="#8E9A92" font-family="Inter,sans-serif" font-size="12" letter-spacing="2" text-anchor="middle">LA PISTA</text>
-      </svg>
-    </div>
+    <img class="vip-photo" src="media/vip.jpg" alt="Área VIP privada en planta alta de The Roof Bar" loading="lazy">
   </div>
 </section>
 
 <section class="dj" id="dj">
   <div class="wrap">
-    <div class="dj-art" aria-hidden="true">
-      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><g class="beams" stroke-width="2"><line x1="200" y1="-20" x2="-60" y2="520" stroke="#6E8CFF" opacity=".8"/><line x1="200" y1="-20" x2="60" y2="520" stroke="#2EE66B" opacity=".6"/><line x1="200" y1="-20" x2="200" y2="520" stroke="#6E8CFF" opacity=".5"/><line x1="200" y1="-20" x2="340" y2="520" stroke="#2EE66B" opacity=".6"/><line x1="200" y1="-20" x2="460" y2="520" stroke="#6E8CFF" opacity=".8"/></g><rect x="70" y="370" width="260" height="60" rx="8" fill="#12152B" stroke="#6E8CFF" stroke-width="2"/><circle cx="130" cy="400" r="20" fill="none" stroke="#6E8CFF" stroke-width="2"/><circle cx="270" cy="400" r="20" fill="none" stroke="#6E8CFF" stroke-width="2"/><text x="200" y="300" fill="#F4F6F4" font-family="Anton,Impact,sans-serif" font-size="92" text-anchor="middle" opacity=".12">QUIWO</text></svg>
-    </div>
+    <div class="dj-art"><img src="media/quiwo.jpg" alt="Quiwo, DJ residente de The Roof, en cabina" loading="lazy"></div>
     <div class="dj-text">
       <div class="kicker" style="color:var(--blue)">DJ RESIDENTE</div>
       <h2 class="display">Quiwo</h2>
