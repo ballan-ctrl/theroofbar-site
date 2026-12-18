@@ -437,15 +437,17 @@ footer a{color:var(--mute)}
     document.title = META[lang].title;
     document.querySelector('meta[name=description]').content = META[lang].desc;
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
-    try { localStorage.setItem('roof-lang', lang); } catch (e) {}
   }
+  // Spanish by default; English only if the visitor picked it (or ?lang=en in the link)
   var saved = null;
-  try { saved = localStorage.getItem('roof-lang'); } catch (e) {}
+  try { saved = localStorage.getItem('roof-lang-choice'); localStorage.removeItem('roof-lang'); } catch (e) {}
   var param = new URLSearchParams(location.search).get('lang');
-  var start = (param === 'en' || param === 'es') ? param
-            : saved || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+  var start = (param === 'en' || param === 'es') ? param : (saved === 'en' ? 'en' : 'es');
   document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+    b.addEventListener('click', function () {
+      setLang(b.dataset.lang);
+      try { localStorage.setItem('roof-lang-choice', b.dataset.lang); } catch (e) {}
+    });
   });
   setLang(start);
 })();
