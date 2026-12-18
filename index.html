@@ -109,8 +109,9 @@ nav .btn{padding:12px 20px;font-size:15px}
 .pillars b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:34px;text-transform:uppercase;margin-bottom:8px}
 
 .gallery{padding-top:110px}
-.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
-.clips video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--card)}
+.clips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.clips video,.clips img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:var(--card)}
+@media (max-width:860px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}.clips>:first-child{grid-column:1/-1;aspect-ratio:4/3}}
 
 .visit{padding:110px 0}
 .visit-box{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-wrap:wrap}
@@ -253,9 +254,10 @@ footer a{color:var(--mute)}
   </div>
   <div class="clips">
     <video autoplay muted loop playsinline preload="none" poster="media/clip1.jpg" aria-hidden="true"><source src="media/clip1.mp4" type="video/mp4"></video>
-    <video autoplay muted loop playsinline preload="none" poster="media/clip2.jpg" aria-hidden="true"><source src="media/clip2.mp4" type="video/mp4"></video>
-    <video autoplay muted loop playsinline preload="none" poster="media/clip3.jpg" aria-hidden="true"><source src="media/clip3.mp4" type="video/mp4"></video>
-    <video autoplay muted loop playsinline preload="none" poster="media/clip4.jpg" aria-hidden="true"><source src="media/clip4.mp4" type="video/mp4"></video>
+    <img src="media/crowd-1.jpg" alt="Amigas en la pista de The Roof" loading="lazy">
+    <video autoplay muted loop playsinline preload="none" poster="media/shot.jpg" aria-hidden="true"><source src="media/shot.mp4" type="video/mp4"></video>
+    <img src="media/crowd-2.jpg" alt="DJs en la cabina de The Roof" loading="lazy">
+    <img src="media/crowd-3.jpg" alt="Fiesta en The Roof frente a la pared neón" loading="lazy">
   </div>
 </section>
 
