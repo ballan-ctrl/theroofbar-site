@@ -61,15 +61,26 @@ nav .btn{padding:12px 20px;font-size:15px}
 .posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:28px}
 .poster-card{display:flex;flex-direction:column;gap:16px}
 .poster{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:36px}
-.poster svg,.poster .fade{position:absolute;inset:0;width:100%;height:100%}
-.poster>*:not(svg):not(.fade){position:relative}
+.poster svg,.poster .fade,.poster .tint,.poster-photo{position:absolute;inset:0;width:100%;height:100%}
+.poster>*:not(svg):not(.fade):not(.tint):not(.poster-photo){position:relative}
+.poster-photo{object-fit:cover;animation:kenburns 14s ease-in-out infinite alternate;transform-origin:60% 35%}
+.p-open .poster-photo{object-position:70% 30%;filter:saturate(1.15) contrast(1.08)}
+.p-nye .poster-photo{object-position:50% 25%;filter:sepia(.35) saturate(1.2) contrast(1.1) brightness(1.05)}
+.p-open .tint{background:linear-gradient(160deg,rgba(46,230,107,.28),rgba(110,140,255,.18) 50%,rgba(6,7,15,.2));mix-blend-mode:overlay}
+.p-nye .tint{background:radial-gradient(circle at 50% 30%,rgba(245,196,81,.35),rgba(13,10,5,.1) 60%);mix-blend-mode:overlay}
+.poster svg{mix-blend-mode:screen;animation:flicker 3.2s steps(1) infinite}
+.poster::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);animation:sweeplight 5.5s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+.p-nye::after{animation-delay:2.2s}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+@keyframes flicker{0%,100%{opacity:1}46%{opacity:.55}48%{opacity:1}72%{opacity:.75}74%{opacity:1}}
+@keyframes sweeplight{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
 .poster .top{display:flex;justify-content:space-between;font-weight:800;font-size:13px;letter-spacing:.16em}
 .poster .title{font-family:Anton,sans-serif;font-size:clamp(64px,7vw,104px);line-height:.88;text-transform:uppercase}
 .poster .when{margin-top:22px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .poster .date{font-family:Anton,sans-serif;font-size:40px}
 .poster .with{font-weight:700;font-size:15px;letter-spacing:.1em}
-.p-open{background:#06070F}.p-open .fade{background:linear-gradient(180deg,rgba(6,7,15,.85) 0%,rgba(6,7,15,0) 22%,rgba(6,7,15,0) 45%,rgba(6,7,15,.92) 78%)}
-.p-nye{background:#0D0A05}.p-nye .fade{background:linear-gradient(180deg,rgba(13,10,5,.85) 0%,rgba(13,10,5,0) 22%,rgba(13,10,5,0) 45%,rgba(13,10,5,.92) 78%)}
+.p-open{background:#06070F}.p-open .fade{background:linear-gradient(180deg,rgba(6,7,15,.8) 0%,rgba(6,7,15,0) 20%,rgba(6,7,15,0) 42%,rgba(6,7,15,.95) 80%)}
+.p-nye{background:#0D0A05}.p-nye .fade{background:linear-gradient(180deg,rgba(13,10,5,.7) 0%,rgba(13,10,5,0) 18%,rgba(13,10,5,0) 45%,rgba(13,10,5,.95) 80%)}
 .beams line{animation:sweep 6s ease-in-out infinite alternate;transform-origin:50% 0}
 .p-nye .beams line{transform-origin:50% 100%}
 @keyframes sweep{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
@@ -137,7 +148,7 @@ footer a{color:var(--mute)}
 .lang button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media (max-width:420px){.lang button span{display:none}}
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:10;width:60px;height:60px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-@media (prefers-reduced-motion:reduce){.beams line{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.beams line,.poster-photo,.poster svg,.poster::after{animation:none}.poster::after{display:none}.btn{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -184,6 +195,8 @@ footer a{color:var(--mute)}
   <div class="posters">
     <article class="poster-card">
       <div class="poster p-open">
+        <img class="poster-photo" src="media/quiwo-opening.jpg" alt="Quiwo en cabina" loading="lazy">
+        <div class="tint"></div>
         <svg aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="none"><g class="beams" stroke-width="2" opacity=".75"><line x1="200" y1="-10" x2="-40" y2="520" stroke="#2EE66B"/><line x1="200" y1="-10" x2="80" y2="520" stroke="#6E8CFF"/><line x1="200" y1="-10" x2="200" y2="520" stroke="#2EE66B" opacity=".5"/><line x1="200" y1="-10" x2="320" y2="520" stroke="#6E8CFF"/><line x1="200" y1="-10" x2="440" y2="520" stroke="#2EE66B"/><line x1="200" y1="-10" x2="520" y2="300" stroke="#6E8CFF" opacity=".6"/><line x1="200" y1="-10" x2="-120" y2="300" stroke="#6E8CFF" opacity=".6"/></g><circle cx="200" cy="-10" r="60" fill="#2EE66B" opacity=".25"/></svg>
         <div class="fade"></div>
         <div class="top" style="color:#C9CCE0"><span>THE ROOF PRESENTA</span><span>DESDE LAS 20:00</span></div>
@@ -196,6 +209,8 @@ footer a{color:var(--mute)}
     </article>
     <article class="poster-card">
       <div class="poster p-nye">
+        <img class="poster-photo" src="media/quiwo-nye.jpg" alt="Quiwo, DJ residente" loading="lazy">
+        <div class="tint"></div>
         <svg aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="none"><g fill="#F5C451"><circle cx="60" cy="70" r="3"/><circle cx="330" cy="50" r="4"/><circle cx="290" cy="140" r="2"/><circle cx="110" cy="180" r="2.5"/><circle cx="360" cy="230" r="3"/><circle cx="40" cy="260" r="2"/><circle cx="220" cy="95" r="2"/><circle cx="160" cy="40" r="3"/></g><g class="beams" stroke="#F5C451" stroke-width="2" opacity=".6"><line x1="200" y1="520" x2="-20" y2="0"/><line x1="200" y1="520" x2="120" y2="0"/><line x1="200" y1="520" x2="280" y2="0"/><line x1="200" y1="520" x2="420" y2="0"/></g><circle cx="200" cy="520" r="90" fill="#F5C451" opacity=".18"/></svg>
         <div class="fade"></div>
         <div class="top" style="color:#E8DCC0"><span>THE ROOF PRESENTA</span><span>DESDE LAS 20:00</span></div>
@@ -392,6 +407,7 @@ footer a{color:var(--mute)}
     "Amigas en la pista de The Roof": "Friends on the dance floor at The Roof",
     "DJs en la cabina de The Roof": "DJs in the booth at The Roof",
     "Fiesta en The Roof frente a la pared neón": "Party at The Roof in front of the neon wall",
+    "Quiwo, DJ residente": "Quiwo, resident DJ",
     "Mapa: The Roof Bar, Playa del Carmen": "Map: The Roof Bar, Playa del Carmen",
     /* WhatsApp messages */
     "Hola The Roof, quiero reservar una mesa": "Hi The Roof, I'd like to book a table",
