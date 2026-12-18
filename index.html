@@ -153,7 +153,7 @@ img,video{display:block;max-width:100%}
 
 .topbar{background:var(--green);color:var(--bg);text-align:center;padding:10px 16px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 .topbar a{color:var(--bg)}
-header.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px;position:relative;z-index:2}
+header.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px;position:relative;z-index:2}
 @media (max-width:600px){header.wrap{padding-top:20px;padding-bottom:20px}}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand-mark{width:52px;height:52px;border-radius:50%;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:22px}
@@ -163,7 +163,7 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:26px;font-weight:600;font
 nav a{color:var(--ink);text-decoration:none}
 nav .lang a{color:var(--mute)}nav .lang a[aria-current="page"]{color:var(--ink)}
 nav .btn{padding:12px 20px;font-size:15px}
-@media (max-width:860px){nav>a:not(.btn){display:none}}
+@media (max-width:860px){header nav:not(.lang)>a:not(.btn){display:none}}
 
 .hero{position:relative;min-height:min(86vh,780px);display:flex;align-items:flex-end;overflow:hidden}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -257,6 +257,9 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{padding-top:36px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;color:var(--mute);font-size:14px}
 footer a{color:var(--mute)}
 
+.logo-wm{height:76px;width:auto;display:block}
+.logo-wm-sm{height:52px}
+@media (max-width:600px){.logo-wm:not(.logo-wm-sm){height:60px}}
 .logo{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px #2EE66B,0 0 22px 4px rgba(46,230,107,.45);background:#000}
 .logo-sm{width:56px;height:56px;box-shadow:0 0 0 2px #2EE66B,0 0 14px 2px rgba(46,230,107,.35)}
 @media (max-width:600px){.logo:not(.logo-sm){width:68px;height:68px}}
@@ -276,7 +279,7 @@ footer a{color:var(--mute)}
 
 <header class="wrap">
   <a class="brand" href="#top">
-    <img class="logo" src="/media/logo.png" alt="The Roof Bar · Playa del Carmen" width="84" height="84">
+    <img class="logo-wm" src="/media/logo-wordmark-440.png" alt="The Roof · drinks &amp; sounds · Playa del Carmen" width="440" height="275">
   </a>
   <nav aria-label="Principal">
     <a href="#lanzamiento">26 &amp; 31 dic</a>
@@ -431,7 +434,7 @@ footer a{color:var(--mute)}
 
 <footer>
   <div class="wrap">
-    <div class="row" style="gap:14px"><img class="logo logo-sm" src="/media/logo.png" alt="The Roof Bar" width="56" height="56"><span>Drinks, fun y friends.</span></div>
+    <div class="row" style="gap:14px"><img class="logo-wm logo-wm-sm" src="/media/logo-wordmark-440.png" alt="The Roof · drinks &amp; sounds" width="440" height="275"><span>Drinks, fun y friends.</span></div>
     <div class="row" style="gap:24px"><a href="https://instagram.com/theroofbarr" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/529841877581">WhatsApp</a><a href="mailto:info@theroofplaya.com">info@theroofplaya.com</a></div>
     <address style="font-style:normal;line-height:1.5">Quinta Avenida 156, Centro<br>77710 Playa del Carmen, Quintana Roo</address>
     <div>Consume con moderación · +18</div>
