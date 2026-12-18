@@ -36,7 +36,8 @@ img,video{display:block;max-width:100%}
 
 .topbar{background:var(--green);color:var(--bg);text-align:center;padding:10px 16px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 .topbar a{color:var(--bg)}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+header.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px;position:relative;z-index:2}
+@media (max-width:600px){header.wrap{padding-top:20px;padding-bottom:20px}}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand-mark{width:52px;height:52px;border-radius:50%;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:22px}
 .brand-name{font-family:Anton,sans-serif;font-size:28px;line-height:1;letter-spacing:.02em}
