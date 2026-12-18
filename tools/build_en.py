@@ -47,8 +47,8 @@ soup.html['lang'] = 'en'
 soup.title.string = 'The Roof Bar | Bar & Nightclub on 5th Avenue, Playa del Carmen'
 def meta(attr, name, content):
     m = soup.find('meta', attrs={attr: name}); m['content'] = content
-meta('name', 'description', "Bar and nightclub on Fifth Avenue in Playa del Carmen. Grand opening Sat Dec 26 and New Year's Eve party with DJ Quiwo. Private VIP, only 3 tables. Book on WhatsApp.")
-meta('property', 'og:description', "Grand opening Dec 26 · New Year's Eve Dec 31 · with Quiwo. Private VIP, only 3 tables. Book on WhatsApp.")
+meta('name', 'description', "Bar and nightclub on Fifth Avenue in Playa del Carmen. Grand opening Sat Dec 26 and New Year's Eve party with DJ Quiwo. Private VIP, only 3 tables. No cover. Book on WhatsApp.")
+meta('property', 'og:description', "Grand opening Dec 26 · New Year's Eve Dec 31 · with Quiwo. Private VIP, only 3 tables. No cover. Book on WhatsApp.")
 meta('property', 'og:locale', 'en_US'); meta('property', 'og:locale:alternate', 'es_MX')
 meta('property', 'og:image', 'https://theroofplaya.com/media/og-en.jpg')
 meta('property', 'og:url', 'https://theroofplaya.com/en/')
